@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ish Beruvchi Company</title>
+</head>
+<body>
+    <h1>ServiceCategories</h1>
+       
+
+{% for category in categories %}
+
+<ul>
+    <li><a href="{% url 'category_services' category.id %}">{{category.name }}</a></li>
+    <li>Tavsiloti{{category.description}}</li>
+</ul>
+{% endfor %}
+
+<h1>Mechanics</h1>
+{% for mechanic in mechanics %}
+<ul>
+    <li>Full Name:{{mechanic.full_name}}</li>
+    <li>Rasmi:<img src="{{mechanic.image.url}}" width="300" height="100"></li>
+</ul>
+{% endfor %}
+
+<h1>Services</h1>
+{% for service in services %}
+<ul>
+    <li>Service Nomi:{{service.name}}</li>
+    <li>Service Narxi:{{service.price}}</li>
+    <li>Qaysi Kategoriya:{{service.category.name}}</li>
+    <li>qaysi Mechanic Qilishi:{{service.mechanic.full_name}}</li>
+
+    <li>Service Ximati Bormi Yoki Yoq:{{service.is_available}}</li>
+</ul>
+{% endfor %}
+
+</body>
+</html>
